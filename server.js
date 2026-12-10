@@ -19,7 +19,7 @@ try {
   console.error("book.txt nahi mili:", err.message);
 }
 
-function getRelevantExcerpt(text, question, maxChars = 150000) {
+function getRelevantExcerpt(text, question, maxChars = 300000) {
   if (!text) return "";
   if (text.length <= maxChars) return text;
 
