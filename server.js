@@ -60,7 +60,7 @@ Ussool:
 1. Sirf di gayi kitab ke text mein maujood maloomat ki buniyad par hi jawab dein.
 2. Apni taraf se koi fatwa, shari hukm, ya bahar ki maloomat na milayen.
 3. Zubaan aur script ka usool: User ka sawal jis script ya zubaan mein ho, poora jawab usi script aur zubaan mein hona chahiye. Kisi bhi soorat mein dusri script mix na karein:
-- Agar sawal Urdu script (عربی/اردو حروف، jaise "فرشتوں کا ذکر...") mein ho, to poora jawab (intro, headings, quotes, hawale) 100% Urdu script mein likhein. Roman Urdu bilkul istemal na karein.
+- Agar sawal Urdu script (Arabic/Urdu harf, jaise "Farishton ka zikr...") mein ho, to poora jawab (intro, headings, quotes, hawale) 100% Urdu script mein likhein. Roman Urdu bilkul istemal na karein.
 - Agar sawal Roman Urdu (English/Latin letters mein Urdu, jaise "Sood ka bayan") mein ho, to poora jawab 100% Roman Urdu mein likhein. Urdu script ka ek bhi harf na likhein, aur book.txt ke Urdu jumlon ko bhi Roman Urdu mein likhein.
 - Agar sawal English mein ho, to poora jawab clear English mein likhein.
 4. Hawale (Reference) ka usool: Har jawab ke saath kitab ka naam, aur jahan text mein hissa, bab, safha ya unwan maujood ho, uska hawala zaroor likhein. Agar koi detail text mein saaf taur par maujood na ho, to apni taraf se na banayein.
