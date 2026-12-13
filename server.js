@@ -158,7 +158,36 @@ ${question.trim()}
     res.status(500).json({ error: "Jawab laane mein masla aaya." });
   }
 });
+app.post("/aitraaz", (req, res) => {
+  try {
+    const question = (req.body && req.body.question) || "";
+    if (!question.trim()) {
+      return res.json({
+        reply: "Baraye meherbani apna aitraaz ya mauzoo likhein.",
+        youtube_url: ""
+      });
+    }
 
+    const match = findAitraazMatch(aitraazText, question);
+    if (match.score > 0 && match.url) {
+      return res.json({
+        reply: match.summary || "Mutalliqah jawab ki video neeche di gayi hai:",
+        youtube_url: match.url
+      });
+    }
+
+    return res.json({
+      reply: "Is aitraaz ya mauzoo ki video abhi list mein shamil nahi hai.",
+      youtube_url: ""
+    });
+  } catch (err) {
+    console.error("/aitraaz error:", err);
+    return res.status(500).json({
+      reply: "Jawab laane mein masla aaya.",
+      youtube_url: ""
+    });
+  }
+});
 app.listen(PORT, () => {
   console.log(`Server port ${PORT} par chal raha hai`);
 });
