@@ -18,6 +18,48 @@ try {
 } catch (err) {
   console.error("book.txt nahi mili:", err.message);
 }
+const aitraazPath = path.join(process.cwd(), "Aitraaz ke jawab");
+let aitraazText = "";
+try {
+  aitraazText = fs.readFileSync(aitraazPath, "utf8");
+} catch (err) {
+  console.error("Aitraaz ke jawab nahi mili:", err.message);
+}
+
+function findAitraazMatch(rawText, question) {
+  const q = (question || "").toLowerCase();
+  const qWords = q
+    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .split(/\s+/)
+    .filter((w) => w.length > 2);
+
+  const blocks = rawText
+    .split(/^---$/gm)
+    .map((b) => b.trim())
+    .filter(Boolean);
+
+  let best = { score: 0, summary: "", url: "" };
+
+  for (const block of blocks) {
+    const lower = block.toLowerCase();
+    let score = 0;
+    for (const w of qWords) {
+      if (lower.includes(w)) score += 1;
+    }
+    if (score > best.score) {
+      const summaryMatch = block.match(/Short Summary:\s*(.+)/i);
+      const topicMatch = block.match(/Aitraaz\s*\/\s*Topic:\s*(.+)/i);
+      const urlMatch = block.match(/YouTube Link:\s*(https?:\/\/\S+)/i);
+      best = {
+        score,
+        summary: (summaryMatch && summaryMatch[1].trim()) || (topicMatch && topicMatch[1].trim()) || "",
+        url: (urlMatch && urlMatch[1].trim()) || ""
+      };
+    }
+  }
+  return best;
+}
+
 
 function getRelevantExcerpt(text, question, maxChars = 300000) {
   if (!text) return "";
