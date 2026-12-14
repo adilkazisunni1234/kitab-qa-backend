@@ -28,13 +28,13 @@ try {
 
 function findAitraazMatch(rawText, question) {
   const q = (question || "").toLowerCase();
-  const qWords = q
-    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+  const qwords = q
+    .replace(/[^\p{L}\p{N}\s]+/gu, " ")
     .split(/\s+/)
     .filter((w) => w.length > 2);
 
   const blocks = rawText
-    .split(/^---$/gm)
+    .split(/\n?---+\n?/g)
     .map((b) => b.trim())
     .filter(Boolean);
 
@@ -43,22 +43,28 @@ function findAitraazMatch(rawText, question) {
   for (const block of blocks) {
     const lower = block.toLowerCase();
     let score = 0;
-    for (const w of qWords) {
+    for (const w of qwords) {
       if (lower.includes(w)) score += 1;
     }
-    if (score > best.score) {
-      const summaryMatch = block.match(/Short Summary:\s*(.+)/i);
+    if (q.trim().length > 3 && lower.includes(q.trim())) {
+      score += 2;
+    }
+
+    if (score > 0 && score >= best.score) {
+      const summaryMatch = block.match(/Short Summary:\s*([\s\S]*?)(?=\nYouTube Link:|\n*$)/i);
       const topicMatch = block.match(/Aitraaz\s*\/\s*Topic:\s*(.+)/i);
       const urlMatch = block.match(/YouTube Link:\s*(https?:\/\/\S+)/i);
       best = {
         score,
         summary: (summaryMatch && summaryMatch[1].trim()) || (topicMatch && topicMatch[1].trim()) || "",
-        url: (urlMatch && urlMatch[1].trim()) || ""
+        url: (urlMatch && urlMatch[1].trim()) || "",
       };
     }
   }
+
   return best;
 }
+
 
 
 function getRelevantExcerpt(text, question, maxChars = 300000) {
