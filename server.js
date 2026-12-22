@@ -25,6 +25,15 @@ try {
 } catch (err) {
   console.error("Aitraaz ke jawab nahi mili:", err.message);
 }
+const kanzulPath = path.join(process.cwd(), "Kanzuliman 61");
+let kanzulText = "";
+try {
+  kanzulText = fs.readFileSync(kanzulPath, "utf8");
+} catch (err) {
+  console.error("Kanzuliman 61 nahi mili:", err.message);
+}
+
+const combinedBookText = [bookText, kanzulText].filter(Boolean).join("\n\n");
 
 function findAitraazMatch(rawText, question) {
   const q = (question || "").toLowerCase();
@@ -131,11 +140,13 @@ app.post("/ask", async (req, res) => {
       return res.status(500).json({ error: "GEMINI_API_KEY set nahi hai." });
     }
 
-    if (!bookText.trim()) {
+    if (!combinedBookText.trim()) {
+
       return res.status(500).json({ error: "book.txt mein text maujood nahi hai." });
     }
 
-    const excerpt = getRelevantExcerpt(bookText, question.trim());
+    const excerpt = getRelevantExcerpt(combinedBookText, question.trim());
+    
 
     const prompt = `
 Kitab ka mutalliq text:
